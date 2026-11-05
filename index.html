@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KodLab – Szkoła Informatyczna</title>
+  <meta name="description" content="KodLab – szkoła informatyczna. Naucz się programować, tworzyć strony i analizować dane z praktykami.">
+  <style>
+    :root {
+      --bg: #0f1220;
+      --bg-alt: #151a2e;
+      --card: #1c2240;
+      --text: #e8eaf6;
+      --muted: #a3a9c9;
+      --accent: #5eead4;
+      --accent-2: #818cf8;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container { width: min(1100px, 100% - 2rem); margin-inline: auto; }
+    .narrow { width: min(560px, 100% - 2rem); }
+
+    /* Header */
+    .header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(15, 18, 32, .85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #ffffff14;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 1.2rem; color: var(--text); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    .menu { display: flex; align-items: center; gap: 1.5rem; }
+    .menu a { color: var(--muted); text-decoration: none; transition: color .2s; }
+    .menu a:hover { color: var(--text); }
+    .menu-btn { display: none; background: none; border: 0; color: var(--text); font-size: 1.6rem; cursor: pointer; }
+
+    /* Buttons */
+    .btn {
+      display: inline-block; cursor: pointer; border: 0;
+      padding: .8rem 1.6rem; border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0f1220 !important; font-weight: 700; font-size: 1rem; text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px #5eead433; }
+    .btn-small { padding: .4rem 1.1rem; font-size: .9rem; }
+    .btn-ghost { background: transparent; border: 1px solid #ffffff33; color: var(--text) !important; }
+
+    /* Hero */
+    .hero {
+      padding: 6rem 0 5rem;
+      background: radial-gradient(circle at 80% 0%, #818cf833, transparent 50%),
+                  radial-gradient(circle at 10% 100%, #5eead422, transparent 50%);
+    }
+    .badge {
+      display: inline-block; padding: .3rem .9rem; border-radius: 999px;
+      background: #5eead41a; color: var(--accent); font-size: .85rem; margin-bottom: 1.2rem;
+    }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.15; margin-bottom: 1.2rem; }
+    .typed { color: var(--accent); font-family: ui-monospace, Consolas, monospace; }
+    .typed::after { content: "|"; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .lead { max-width: 560px; color: var(--muted); font-size: 1.15rem; margin-bottom: 2rem; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* Sections */
+    .section { padding: 5rem 0; }
+    .section-alt { background: var(--bg-alt); }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 2.5rem; text-align: center; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .card {
+      background: var(--card); padding: 2rem; border-radius: var(--radius);
+      border: 1px solid #ffffff10; transition: transform .25s, border-color .25s;
+    }
+    .card:hover { transform: translateY(-6px); border-color: var(--accent); }
+    .card .icon { font-size: 2.2rem; }
+    .card h3 { margin: .8rem 0 .5rem; }
+    .card p { color: var(--muted); margin-bottom: 1rem; }
+    .card small { color: var(--accent); }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; text-align: center; }
+    .stats strong { display: block; font-size: 3rem; color: var(--accent); }
+    .stats span { color: var(--muted); }
+
+    /* Form */
+    form { display: grid; gap: 1.2rem; }
+    label { display: grid; gap: .4rem; color: var(--muted); font-size: .95rem; }
+    input, select {
+      padding: .8rem 1rem; border-radius: 10px; font: inherit;
+      background: var(--card); color: var(--text); border: 1px solid #ffffff22;
+    }
+    input:focus, select:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    input.invalid, select.invalid { border-color: #f87171; }
+    .form-msg { min-height: 1.5rem; text-align: center; }
+    .form-msg.ok { color: var(--accent); }
+    .form-msg.err { color: #f87171; }
+
+    /* Footer */
+    .footer { padding: 2rem 0; text-align: center; color: var(--muted); font-size: .9rem; border-top: 1px solid #ffffff14; }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* Mobile */
+    @media (max-width: 700px) {
+      .menu-btn { display: block; }
+      .menu {
+        position: absolute; top: 64px; left: 0; right: 0;
+        flex-direction: column; padding: 1.5rem; gap: 1rem;
+        background: var(--bg); border-bottom: 1px solid #ffffff14;
+        display: none;
+      }
+      .menu.open { display: flex; }
+      .hero { padding: 4rem 0 3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .typed::after { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav">
+      <a href="#top" class="logo">&lt;Kod<span>Lab</span>/&gt;</a>
+      <button class="menu-btn" aria-label="Otwórz menu" aria-expanded="false">☰</button>
+      <nav class="menu" id="menu">
+        <a href="#kursy">Kursy</a>
+        <a href="#dlaczego">Dlaczego my</a>
+        <a href="#kontakt" class="btn btn-small">Zapisz się</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="badge">Nabór na rok 2026/27 trwa</p>
+        <h1>Zacznij pisać kod, <br>który <span class="typed" id="typed"></span></h1>
+        <p class="lead">Praktyczna szkoła informatyczna dla młodzieży i dorosłych. Małe grupy, prawdziwe projekty, mentorzy z branży.</p>
+        <div class="hero-actions">
+          <a href="#kontakt" class="btn">Dołącz do nas</a>
+          <a href="#kursy" class="btn btn-ghost">Zobacz kursy</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="kursy" class="section">
+      <div class="container">
+        <h2>Nasze kursy</h2>
+        <div class="cards">
+          <article class="card reveal">
+            <span class="icon">🐍</span>
+            <h3>Programowanie w Pythonie</h3>
+            <p>Od zmiennych po własne aplikacje i automatyzację. Idealny start dla początkujących.</p>
+            <small>6 miesięcy · 2×/tydz.</small>
+          </article>
+          <article class="card reveal">
+            <span class="icon">🌐</span>
+            <h3>Tworzenie stron WWW</h3>
+            <p>HTML, CSS i JavaScript – zbudujesz portfolio z kilkoma działającymi stronami.</p>
+            <small>5 miesięcy · 2×/tydz.</small>
+          </article>
+          <article class="card reveal">
+            <span class="icon">📊</span>
+            <h3>Analiza danych</h3>
+            <p>SQL, Excel i wizualizacje. Naucz się wyciągać wnioski z liczb.</p>
+            <small>4 miesiące · 2×/tydz.</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="dlaczego" class="section section-alt">
+      <div class="container">
+        <h2>Dlaczego KodLab?</h2>
+        <div class="stats">
+          <div class="reveal"><strong data-count="1200">0</strong><span>absolwentów</span></div>
+          <div class="reveal"><strong data-count="95">0</strong><span>% znajduje pracę lub staż</span></div>
+          <div class="reveal"><strong data-count="12">0</strong><span>uczniów w grupie (max)</span></div>
+          <div class="reveal"><strong data-count="30">0</strong><span>mentorów z branży</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt" class="section">
+      <div class="container narrow">
+        <h2>Zapisz się na bezpłatną lekcję próbną</h2>
+        <form id="form" novalidate>
+          <label>Imię
+            <input type="text" name="name" required minlength="2" autocomplete="name">
+          </label>
+          <label>E-mail
+            <input type="email" name="email" required autocomplete="email">
+          </label>
+          <label>Kurs
+            <select name="course" required>
+              <option value="">Wybierz kurs…</option>
+              <option>Programowanie w Pythonie</option>
+              <option>Tworzenie stron WWW</option>
+              <option>Analiza danych</option>
+            </select>
+          </label>
+          <button type="submit" class="btn">Wyślij zgłoszenie</button>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> KodLab – Szkoła Informatyczna · ul. Programistów 1, Warszawa · kontakt@kodlab.example</p>
+    </div>
+  </footer>
+
+  <script>
+    // Rok w stopce
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Menu mobilne
+    const menuBtn = document.querySelector('.menu-btn');
+    const menu = document.getElementById('menu');
+    menuBtn.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open);
+    });
+    menu.addEventListener('click', e => {
+      if (e.target.tagName === 'A') {
+        menu.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', false);
+      }
+    });
+
+    // Efekt pisania w nagłówku
+    const words = ['zmienia świat.', 'automatyzuje pracę.', 'tworzy gry.', 'daje zawód.'];
+    const typed = document.getElementById('typed');
+    let w = 0, c = 0, deleting = false;
+
+    function type() {
+      const word = words[w];
+      c += deleting ? -1 : 1;
+      typed.textContent = word.slice(0, c);
+
+      let delay = deleting ? 40 : 90;
+      if (!deleting && c === word.length) { deleting = true; delay = 1500; }
+      else if (deleting && c === 0) { deleting = false; w = (w + 1) % words.length; delay = 400; }
+      setTimeout(type, delay);
+    }
+    type();
+
+    // Animacje przy przewijaniu + liczniki
+    function animateCount(el) {
+      const target = +el.dataset.count;
+      const start = performance.now();
+      const duration = 1500;
+      (function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
+      })(start);
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        const counter = entry.target.querySelector('[data-count]');
+        if (counter) animateCount(counter);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Formularz z walidacją
+    const form = document.getElementById('form');
+    const msg = document.getElementById('formMsg');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let valid = true;
+
+      form.querySelectorAll('input, select').forEach(field => {
+        const ok = field.checkValidity();
+        field.classList.toggle('invalid', !ok);
+        if (!ok) valid = false;
+      });
+
+      msg.className = 'form-msg ' + (valid ? 'ok' : 'err');
+      if (valid) {
+        const name = form.elements.name.value.trim();
+        msg.textContent = `Dziękujemy, ${name}! Odezwiemy się w ciągu 24 godzin.`;
+        form.reset();
+      } else {
+        msg.textContent = 'Uzupełnij poprawnie wszystkie pola.';
+      }
+    });
+  </script>
+</body>
+</html>
