@@ -1,0 +1,58 @@
+*{
+    margin: 0;
+}
+main
+{
+    display: flex;
+    height: 100vh;
+}
+aside
+{
+    background-color: rgb(5, 5, 71);
+    width: 30%;
+}
+a
+{
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+   
+}
+li
+{
+    padding: 16px 10px;
+    list-style: none;
+    margin: 5px;
+    transition: 0.3s;
+}
+li:hover{
+    background-color:  rgb(2, 2, 234);
+    border-top-right-radius: 28px;
+    border-bottom-right-radius: 28px;
+}
+section{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 70%;
+}
+table,td,th{
+    border:1px solid black;
+    border-collapse: collapse;
+}
+table{
+    width: 90%;
+}
+td,th
+{
+    padding: 6px 16px;
+    text-align: center;
+}
+tr:nth-child(1){
+    background-color:  rgb(2, 2, 234);
+    color: white;
+}
+tr:nth-child(even){
+    background-color: rgb(211, 209, 209);
+}
