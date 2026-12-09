@@ -1,0 +1,42 @@
+*
+{
+    font-family: Georgia;
+}
+section{
+    background-color: maroon;
+    color: white;
+    height: 600px;
+    width: 30%;
+}
+aside{
+    background-color: maroon;
+    color: white;
+    height: 600px;
+    width: 70%;
+    overflow: auto;
+}
+footer{
+    background-color: dimgray;
+    color: white;
+}
+p
+{
+    padding: 10px;
+}
+img{
+    padding: 10px;
+    border: 1px solid white;
+}
+button:nth-of-type(1){
+    background-color: indigo;
+}
+button:nth-of-type(2){
+    background-color: steelblue;
+}
+button:nth-of-type(3){
+    background-color: olive;
+}
+main
+{
+    display: flex;
+}
